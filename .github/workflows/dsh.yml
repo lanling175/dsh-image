@@ -94,13 +94,19 @@ jobs:
 
       - name: Resolve version and image name
         id: meta
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
           OWNER=$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')
           NAME="ghcr.io/${OWNER}/dsh"
-          if [ -n "${{ inputs.version }}" ]; then
-            VER="${{ inputs.version }}"
+          if [ -n "$INPUT_VERSION" ]; then
+            VER="$INPUT_VERSION"
           else
-            VER=$(npm view @deepseek-ai/dsh dist-tags.latest)
+            VER=$(npm view @deepseek-ai/dsh dist-tags.next)
+          fi
+          if [ -z "$VER" ]; then
+            echo "无法从 npm 获取版本，请手动指定 version" >&2
+            exit 1
           fi
           echo "name=${NAME}" >> "$GITHUB_OUTPUT"
           echo "version=${VER}" >> "$GITHUB_OUTPUT"

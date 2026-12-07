@@ -139,10 +139,10 @@ jobs:
           bash -n healthcheck.sh
           echo "--- Dockerfile ---"; head -4 Dockerfile
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
         if: steps.gate.outputs.build == 'true'
 
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         if: steps.gate.outputs.build == 'true'
         with:
           context: .
